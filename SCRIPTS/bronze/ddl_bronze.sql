@@ -1,16 +1,19 @@
-/* 
-====================================================================
+
+===========================================================================
 DDL Script: Create Bronze Tables
-====================================================================
+===========================================================================
 Scripts Purpose:
     This script creates table in the 'bronze' schema, dropping existing
     tables if they already exist.
 RUN this script to re-define the DDL structure of 'bronze' Tables
-====================================================================
-*/
+==========================================================================
 
---- Create Table for the bronze Layer
+	
 
+=================================
+Create Table for the bronze Layer
+=================================
+	
 IF OBJECT_ID ('Bronze.crm_cust_info', 'U') IS NOT NULL	
 DROP TABLE Bronze.crm_cust_info;
 
@@ -83,7 +86,10 @@ maintenance		NVARCHAR (50)
 );
 
 
--- Creating stored procedure to load data into the bronze layer
+
+================================================================
+Creating stored procedure to load data into the bronze layer
+================================================================	
 EXEC Bronze.load_Bronze;
 GO
 CREATE OR ALTER PROCEDURE Bronze.load_Bronze
@@ -91,9 +97,9 @@ AS
 BEGIN
 	BEGIN TRY
 
-			PRINT '================================================';
+			PRINT '======================================================================';
 			PRINT 'Loading data into the Bronze layer...';
-			PRINT '================================================';
+			PRINT '======================================================================';
 
 			PRINT '-------------------------------------------------';
 			PRINT 'loading CRM tables';
